@@ -3,54 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>나은이네 가족 그림책</title>
-<meta name="theme-color" content="#E86F52">
+<meta name="theme-color" content="#fff8dc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="나은이 그림책">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<title>나은이네 가족 그림책</title>
 <link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Jua&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&display=swap">
 <style>
 /*
   Three physical things this page could be:
-  1. A warm cloth-bound children's picture book series shelf and open book spread (linen cream #FBF3E4, warm wooden shelf #E8D5BA, coral ribbon #E86F52).
-  2. A glowing bedtime projector lantern casting storybook slides onto a dark bedroom ceiling (deep midnight #182038, warm amber glow #FFD584).
-  3. A colorful felt story board hung in a kindergarten classroom (olive felt #5B7052, stitched fabric patches).
+  1. A pastel storybook playroom shelf & jelly-button picture book matching Naeun's Hangul/English apps (cream yellow #FFF8DC, mint #A8E6CF, coral #FF8B74, soft dot-pattern backdrop).
+  2. A midnight bedtime projector lantern on a dark ceiling (#182038).
+  3. A wooden classroom easel (#5B7052).
 
-  Chosen: #1 — A warm cloth-bound children's picture book shelf and open spread for Naeun's family story series.
-  Ground: Warm linen-cream (#FBF3E4) so opening the app shows the family's growing storybook shelf ("제1화 · 2026.12.19") and opens each episode into a cozy two-page picture book.
+  Chosen: #1 — A pastel storybook playroom shelf & 3D jelly-button picture book matching Naeun's Hangul & English apps.
+  Ground: Warm cream-yellow to mint-peach pastel gradient with subtle white dots and static twinkling stars, giving 3D jelly buttons and rounded picture frames a playful, polished children's app feel.
 */
 
 :root {
-  --bg: #FBF3E4;
-  --page: #FFFDF8;
-  --page-border: #EDDDC3;
-  --shelf-wood: #E5CFB0;
-  --ink: #3B2D23;
-  --muted: #7C6858;
-  --accent: #E86F52;
-  --accent-soft: #FFE4DA;
-  --gold: #F4B942;
-  --shadow: rgba(84, 57, 33, 0.12);
+  --ink: #3D3530;
+  --ink2: #6D6156;
+  --muted: #9A8C7D;
+  --card: #FFFFFF;
+  --card-border: #F5E6C8;
+  --cream: #FFF8DC;
+  --butter: #FFE7A0;
+  --butter-d: #E6B84C;
+  --mint: #B5EAD7;
+  --mint-d: #5BB896;
+  --sky: #BCE7F7;
+  --sky-d: #5BAFD1;
+  --coral: #FF8B74;
+  --coral-d: #DC634D;
+  --coral-soft: #FFEAE4;
+  --gold: #FFD45B;
+  --shadow: rgba(120, 88, 52, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #231D18;
-    --page: #2E2620;
-    --page-border: #473B31;
-    --shelf-wood: #3C3128;
-    --ink: #F8EFE3;
-    --muted: #CBBBA9;
-    --accent: #F08A6E;
-    --accent-soft: #4B3027;
-    --gold: #F6C453;
-    --shadow: rgba(0, 0, 0, 0.38);
+    --ink: #FAF1E6;
+    --ink2: #D8C9B8;
+    --muted: #A99886;
+    --card: #2E2621;
+    --card-border: #4B3E35;
+    --cream: #231C18;
+    --butter: #5B4A24;
+    --butter-d: #3C3016;
+    --mint: #294E43;
+    --mint-d: #1B362E;
+    --sky: #254654;
+    --sky-d: #19323D;
+    --coral: #F0816A;
+    --coral-d: #BA523E;
+    --coral-soft: #4A2F28;
+    --gold: #F2BE46;
+    --shadow: rgba(0, 0, 0, 0.42);
   }
 }
 
@@ -63,9 +77,11 @@ html, body {
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--bg);
   color: var(--ink);
-  font-family: 'Gaegu', 'Jua', sans-serif;
+  font-family: 'Gaegu', 'Jua', -apple-system, BlinkMacSystemFont, sans-serif;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
   overflow-x: hidden;
 }
 
@@ -74,11 +90,50 @@ body {
   flex-direction: column;
   align-items: center;
   min-height: 100dvh;
-  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  padding: calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));
   gap: 12px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,.65) 0 1.4px, rgba(255,255,255,0) 1.8px) 0 0 / 24px 24px,
+    radial-gradient(820px 520px at 8% -4%, #FFFDF6 0%, rgba(255,253,246,0) 60%),
+    radial-gradient(700px 460px at 100% 0%, #FFF1D0 0%, rgba(255,241,208,0) 62%),
+    radial-gradient(820px 540px at 46% 108%, #E2F6EA 0%, rgba(226,246,234,0) 64%),
+    linear-gradient(178deg, #FFFDF5 0%, #FFF8DC 38%, #F4FBF2 74%, #FFF3EC 100%);
+  background-color: var(--cream);
+  position: relative;
 }
 
+@media (prefers-color-scheme: dark) {
+  body {
+    background:
+      radial-gradient(circle at 50% 50%, rgba(255,255,255,.06) 0 1.2px, rgba(255,255,255,0) 1.6px) 0 0 / 24px 24px,
+      linear-gradient(178deg, #241D19 0%, #29221D 55%, #202825 100%);
+    background-color: #231C18;
+  }
+}
+
+.bg-deco {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-deco i {
+  position: absolute;
+  font-style: normal;
+  opacity: 0.55;
+}
+.bg-deco i:nth-child(1) { top: 4%; left: 5%; font-size: 20px; color: #FFD15C; }
+.bg-deco i:nth-child(2) { top: 12%; right: 6%; font-size: 16px; color: #FFA8A5; }
+.bg-deco i:nth-child(3) { top: 38%; left: 2%; font-size: 14px; color: #9BD8ED; }
+.bg-deco i:nth-child(4) { top: 52%; right: 3%; font-size: 17px; color: #FFD15C; }
+.bg-deco i:nth-child(5) { top: 82%; left: 6%; font-size: 16px; color: #A8E6CF; }
+.bg-deco i:nth-child(6) { top: 88%; right: 8%; font-size: 18px; color: #FFB6A3; }
+
 .view-shelf, .view-reader {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 920px;
   display: flex;
@@ -95,42 +150,54 @@ body {
   display: none !important;
 }
 
-/* Shelf View */
-.shelf-header {
+/* ===== Shelf View ===== */
+.shelf-hero {
+  background: var(--card);
+  border: 3px solid var(--card-border);
+  border-radius: 28px;
+  padding: 16px 18px;
+  box-shadow: 0 6px 0 var(--card-border), 0 12px 26px var(--shadow);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 6px 4px 2px;
+}
+
+.shelf-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
 }
 
 .shelf-title {
   margin: 0;
   font-family: 'Jua', sans-serif;
-  font-size: clamp(25px, 5.8vw, 32px);
-  line-height: 1.25;
+  font-size: clamp(23px, 5.6vw, 30px);
+  line-height: 1.2;
+  color: var(--ink);
 }
 
 .shelf-sub {
-  margin: 4px 0 0;
-  font-size: 18px;
-  color: var(--muted);
+  margin: 0;
+  font-size: 17px;
+  color: var(--ink2);
 }
 
 .shelf-count {
   font-family: 'Jua', sans-serif;
   font-size: 16px;
-  padding: 6px 12px;
+  padding: 8px 14px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--butter);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--butter-d);
   white-space: nowrap;
 }
 
 .books-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 14px;
+  gap: 16px;
 }
 
 @media (min-width: 640px) {
@@ -140,30 +207,32 @@ body {
 }
 
 .book-card {
-  background: var(--page);
-  border: 2px solid var(--page-border);
-  border-radius: 24px;
+  background: var(--card);
+  border: 3px solid var(--card-border);
+  border-radius: 28px;
   padding: 14px;
-  box-shadow: 0 10px 26px var(--shadow);
+  box-shadow: 0 7px 0 var(--card-border), 0 14px 28px var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 12px;
   text-align: left;
   cursor: pointer;
   color: var(--ink);
-  transition: transform 0.14s ease;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .book-card:active {
-  transform: scale(0.98);
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 var(--card-border), 0 6px 14px var(--shadow);
 }
 
 .book-cover-wrap {
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 16px;
+  border-radius: 20px;
   overflow: hidden;
-  background: #F4EAD9;
+  background: #FFF6E5;
+  border: 2px solid var(--card-border);
   position: relative;
 }
 
@@ -180,38 +249,51 @@ body {
   left: 10px;
   font-family: 'Jua', sans-serif;
   font-size: 15px;
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.94);
-  color: #3B2D23;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+  background: #FF8B74;
+  color: #FFFFFF;
+  box-shadow: 0 3px 0 #DC634D;
+}
+
+.stamp-mini-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-family: 'Jua', sans-serif;
+  font-size: 14px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #FFD45B;
+  color: #3D3530;
+  box-shadow: 0 3px 0 #E0A92A;
 }
 
 .book-meta {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 0 2px;
+  padding: 0 4px;
 }
 
 .book-date {
   font-family: 'Jua', sans-serif;
   font-size: 15px;
-  color: var(--accent);
+  color: var(--coral-d);
 }
 
 .book-name {
   margin: 0;
   font-family: 'Jua', sans-serif;
   font-size: 22px;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 .book-desc {
   margin: 0;
   font-size: 17px;
-  color: var(--muted);
-  line-height: 1.4;
+  color: var(--ink2);
+  line-height: 1.38;
 }
 
 .book-footer {
@@ -220,35 +302,47 @@ body {
   justify-content: space-between;
   margin-top: 2px;
   padding-top: 10px;
-  border-top: 1px dashed var(--page-border);
+  border-top: 2px dashed var(--card-border);
   font-family: 'Jua', sans-serif;
   font-size: 16px;
 }
 
 .open-pill {
-  background: var(--accent);
+  background: var(--coral);
   color: #FFFFFF;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 999px;
+  box-shadow: 0 4px 0 var(--coral-d);
 }
 
 .coming-soon {
-  border: 2px dashed var(--page-border);
-  border-radius: 24px;
-  padding: 20px;
+  background: rgba(255, 255, 255, 0.58);
+  border: 3px dashed var(--card-border);
+  border-radius: 28px;
+  padding: 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   gap: 8px;
-  min-height: 180px;
-  color: var(--muted);
+  min-height: 200px;
+  color: var(--ink2);
+}
+
+@media (prefers-color-scheme: dark) {
+  .coming-soon {
+    background: rgba(46, 38, 33, 0.55);
+  }
+}
+
+.coming-soon .soon-icon {
+  font-size: 34px;
 }
 
 .coming-soon strong {
   font-family: 'Jua', sans-serif;
-  font-size: 19px;
+  font-size: 20px;
   color: var(--ink);
 }
 
@@ -258,7 +352,7 @@ body {
   line-height: 1.45;
 }
 
-/* Reader View */
+/* ===== Reader View ===== */
 .topbar {
   width: 100%;
   display: flex;
@@ -267,44 +361,60 @@ body {
   gap: 10px;
 }
 
-.back-btn {
+.jelly-pill-btn {
   font-family: 'Jua', sans-serif;
   font-size: 16px;
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: 14px;
-  border: 2px solid var(--page-border);
-  background: var(--page);
+  border-radius: 16px;
+  border: 2px solid var(--card-border);
+  background: var(--card);
   color: var(--ink);
   cursor: pointer;
+  box-shadow: 0 4px 0 var(--card-border), 0 6px 12px var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.jelly-pill-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--card-border);
 }
 
 .dots {
   display: flex;
   align-items: center;
   gap: 7px;
+  background: var(--card);
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 2px solid var(--card-border);
+  box-shadow: 0 3px 0 var(--card-border);
 }
 
 .dot {
   width: 10px;
   height: 10px;
   border-radius: 999px;
-  background: var(--page-border);
+  background: var(--card-border);
   border: none;
   padding: 0;
   cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease, width 0.2s ease;
+  transition: width 0.2s ease, background 0.2s ease;
 }
 
 .dot.active {
   width: 24px;
-  background: var(--accent);
+  background: var(--coral);
 }
 
 .page-num {
   font-family: 'Jua', sans-serif;
   font-size: 15px;
-  color: var(--muted);
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: var(--butter);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--butter-d);
   white-space: nowrap;
 }
 
@@ -318,10 +428,10 @@ body {
 
 .spread {
   width: 100%;
-  background: var(--page);
-  border: 2px solid var(--page-border);
-  border-radius: 26px;
-  box-shadow: 0 14px 34px var(--shadow);
+  background: var(--card);
+  border: 3px solid var(--card-border);
+  border-radius: 30px;
+  box-shadow: 0 8px 0 var(--card-border), 0 18px 34px var(--shadow);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -332,9 +442,10 @@ body {
 
 .art-wrap {
   width: 100%;
-  border-radius: 18px;
+  border-radius: 22px;
   overflow: hidden;
-  background: #F4EAD9;
+  background: #FFF6E5;
+  border: 3px solid var(--card-border);
   aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
@@ -343,7 +454,7 @@ body {
 
 .art-wrap.cover-art {
   aspect-ratio: 4 / 4.2;
-  max-height: 50dvh;
+  max-height: 49dvh;
 }
 
 .art-wrap img {
@@ -360,13 +471,21 @@ body {
   flex-direction: column;
   justify-content: center;
   gap: 10px;
-  padding: 4px 6px 2px;
+  padding: 2px 6px 4px;
 }
 
 .chapter-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 5px;
   font-family: 'Jua', sans-serif;
   font-size: 15px;
-  color: var(--accent);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--sky);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--sky-d);
 }
 
 h1, h2 {
@@ -385,7 +504,7 @@ h1, h2 {
 .cover-sub {
   margin: 0;
   font-size: clamp(18px, 4.4vw, 22px);
-  color: var(--muted);
+  color: var(--ink2);
   text-align: center;
   line-height: 1.45;
 }
@@ -404,23 +523,23 @@ h1, h2 {
 }
 
 .scene-text .sound {
-  color: var(--accent);
+  color: var(--coral-d);
   font-family: 'Jua', sans-serif;
 }
 
 .stamp-box {
   margin-top: 4px;
   padding: 12px 14px;
-  border-radius: 18px;
-  background: var(--accent-soft);
+  border-radius: 20px;
+  background: var(--coral-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   cursor: pointer;
-  min-height: 54px;
-  border: 2px dashed var(--accent);
-  transition: transform 0.12s ease;
+  min-height: 56px;
+  border: 2px dashed var(--coral);
+  transition: transform 0.1s ease;
 }
 
 .stamp-box:active {
@@ -435,18 +554,19 @@ h1, h2 {
 
 .stamp-badge {
   font-family: 'Jua', sans-serif;
-  font-size: 19px;
-  padding: 6px 14px;
+  font-size: 18px;
+  padding: 7px 14px;
   border-radius: 999px;
-  background: var(--page);
-  color: var(--accent);
+  background: var(--card);
+  color: var(--coral-d);
   white-space: nowrap;
-  box-shadow: 0 2px 6px var(--shadow);
+  box-shadow: 0 3px 0 var(--card-border);
 }
 
 .stamp-badge.stamped {
   background: var(--gold);
-  color: #3B2D23;
+  color: #3D3530;
+  box-shadow: 0 3px 0 #D9A126;
 }
 
 .controls {
@@ -460,44 +580,63 @@ h1, h2 {
 .btn {
   font-family: 'Jua', sans-serif;
   font-size: 18px;
-  min-height: 50px;
+  min-height: 52px;
   min-width: 44px;
   padding: 10px 18px;
-  border-radius: 18px;
-  border: 2px solid var(--page-border);
-  background: var(--page);
+  border-radius: 20px;
+  border: 2px solid var(--card-border);
+  background: var(--card);
   color: var(--ink);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  box-shadow: 0 4px 10px var(--shadow);
-  transition: transform 0.12s ease, opacity 0.15s ease;
+  box-shadow: 0 5px 0 var(--card-border), 0 8px 16px var(--shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, opacity 0.15s ease;
 }
 
-.btn:active {
-  transform: scale(0.96);
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--card-border);
 }
 
 .btn.primary {
-  background: var(--accent);
+  background: var(--coral);
   color: #FFFFFF;
-  border-color: var(--accent);
+  border-color: var(--coral);
   flex: 1;
-  max-width: 240px;
+  max-width: 230px;
+  box-shadow: 0 5px 0 var(--coral-d), 0 10px 18px rgba(220, 99, 77, 0.25);
+}
+
+.btn.primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--coral-d);
 }
 
 .btn.read-btn {
-  padding: 10px 14px;
+  padding: 10px 15px;
   font-size: 17px;
-  background: var(--accent-soft);
-  border-color: transparent;
+  background: var(--mint);
+  border-color: var(--mint);
   color: var(--ink);
+  box-shadow: 0 5px 0 var(--mint-d), 0 8px 14px var(--shadow);
+}
+
+.btn.read-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 var(--mint-d);
+}
+
+.btn.read-btn.playing {
+  background: var(--butter);
+  border-color: var(--butter);
+  box-shadow: 0 5px 0 var(--butter-d);
 }
 
 .btn:disabled {
-  opacity: 0.35;
+  opacity: 0.4;
   cursor: default;
   transform: none;
 }
@@ -513,7 +652,7 @@ h1, h2 {
   .spread.has-split .art-wrap {
     flex: 1.15;
     aspect-ratio: 4 / 3;
-    max-height: 64dvh;
+    max-height: 63dvh;
   }
 
   .spread.has-split .story-body {
@@ -530,7 +669,7 @@ h1, h2 {
 
   .spread.is-cover .art-wrap.cover-art {
     flex: 1;
-    max-height: 64dvh;
+    max-height: 63dvh;
   }
 
   .spread.is-cover .story-body {
@@ -541,9 +680,13 @@ h1, h2 {
 </style>
 </head>
 <body>
+  <div class="bg-deco" aria-hidden="true">
+    <i>✦</i><i>♥</i><i>★</i><i>✦</i><i>✿</i><i>★</i>
+  </div>
+
   <section class="view-shelf" id="shelfView">
-    <header class="shelf-header">
-      <div>
+    <header class="shelf-hero">
+      <div class="shelf-title-wrap">
         <h1 class="shelf-title">📖 나은이네 가족 그림책</h1>
         <p class="shelf-sub">우리가 나눈 이야기가 한 권씩 쌓여요</p>
       </div>
@@ -555,7 +698,7 @@ h1, h2 {
 
   <section class="view-reader" id="readerView" hidden>
     <div class="topbar">
-      <button type="button" class="back-btn" id="backShelfBtn">📚 책장</button>
+      <button type="button" class="jelly-pill-btn" id="backShelfBtn">📚 책장</button>
       <div class="dots" id="dots" aria-label="페이지 선택"></div>
       <div class="page-num" id="pageNum">표지</div>
     </div>
@@ -659,6 +802,7 @@ let isPlaying = false;
 
 function updateReadButton() {
   readBtn.textContent = isPlaying ? "⏸ 멈추기" : "🔊 읽어주기";
+  readBtn.classList.toggle("playing", isPlaying);
 }
 
 function stopSpeech() {
@@ -722,6 +866,7 @@ function renderShelf() {
       <div class="book-cover-wrap">
         <img src="${book.cover}" alt="${book.title}">
         <span class="ep-badge">${book.episode}</span>
+        ${stamped ? '<span class="stamp-mini-badge">⭐ 도장 완료</span>' : ""}
       </div>
       <div class="book-meta">
         <div class="book-date">${book.date}</div>
@@ -729,7 +874,7 @@ function renderShelf() {
         <p class="book-desc">${book.summary}</p>
       </div>
       <div class="book-footer">
-        <span>${stamped ? "⭐ 도장 완료" : "📖 4장 이야기"}</span>
+        <span>📖 4장 이야기</span>
         <span class="open-pill">읽어보기 ▶</span>
       </div>
     `;
@@ -740,7 +885,8 @@ function renderShelf() {
   const soon = document.createElement("div");
   soon.className = "coming-soon";
   soon.innerHTML = `
-    <strong>✨ 다음 이야기 기다리는 중</strong>
+    <div class="soon-icon">✨</div>
+    <strong>다음 이야기 기다리는 중</strong>
     <p>우리가 나눈 재미있는 이야기를 들려주시면<br>제${SERIES.length + 1}화로 여기에 바로 꽂아 드려요!</p>
   `;
   booksGrid.appendChild(soon);
