@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>나은이네 가족 그림책</title>
+<meta name="theme-color" content="#E86F52">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="나은이 그림책">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Jua&display=swap">
+<style>
+/*
+  Three physical things this page could be:
+  1. A warm cloth-bound children's picture book series shelf and open book spread (linen cream #FBF3E4, warm wooden shelf #E8D5BA, coral ribbon #E86F52).
+  2. A glowing bedtime projector lantern casting storybook slides onto a dark bedroom ceiling (deep midnight #182038, warm amber glow #FFD584).
+  3. A colorful felt story board hung in a kindergarten classroom (olive felt #5B7052, stitched fabric patches).
+
+  Chosen: #1 — A warm cloth-bound children's picture book shelf and open spread for Naeun's family story series.
+  Ground: Warm linen-cream (#FBF3E4) so opening the app shows the family's growing storybook shelf ("제1화 · 2026.12.19") and opens each episode into a cozy two-page picture book.
+*/
+
+:root {
+  --bg: #FBF3E4;
+  --page: #FFFDF8;
+  --page-border: #EDDDC3;
+  --shelf-wood: #E5CFB0;
+  --ink: #3B2D23;
+  --muted: #7C6858;
+  --accent: #E86F52;
+  --accent-soft: #FFE4DA;
+  --gold: #F4B942;
+  --shadow: rgba(84, 57, 33, 0.12);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #231D18;
+    --page: #2E2620;
+    --page-border: #473B31;
+    --shelf-wood: #3C3128;
+    --ink: #F8EFE3;
+    --muted: #CBBBA9;
+    --accent: #F08A6E;
+    --accent-soft: #4B3027;
+    --gold: #F6C453;
+    --shadow: rgba(0, 0, 0, 0.38);
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Gaegu', 'Jua', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100dvh;
+  padding: 14px 14px calc(18px + env(safe-area-inset-bottom));
+  gap: 12px;
+}
+
+.view-shelf, .view-reader {
+  width: 100%;
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.view-reader {
+  flex: 1;
+  justify-content: space-between;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Shelf View */
+.shelf-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 4px 2px;
+}
+
+.shelf-title {
+  margin: 0;
+  font-family: 'Jua', sans-serif;
+  font-size: clamp(25px, 5.8vw, 32px);
+  line-height: 1.25;
+}
+
+.shelf-sub {
+  margin: 4px 0 0;
+  font-size: 18px;
+  color: var(--muted);
+}
+
+.shelf-count {
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.books-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 640px) {
+  .books-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.book-card {
+  background: var(--page);
+  border: 2px solid var(--page-border);
+  border-radius: 24px;
+  padding: 14px;
+  box-shadow: 0 10px 26px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: transform 0.14s ease;
+}
+
+.book-card:active {
+  transform: scale(0.98);
+}
+
+.book-cover-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #F4EAD9;
+  position: relative;
+}
+
+.book-cover-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ep-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.94);
+  color: #3B2D23;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+}
+
+.book-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 2px;
+}
+
+.book-date {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+.book-name {
+  margin: 0;
+  font-family: 'Jua', sans-serif;
+  font-size: 22px;
+  line-height: 1.3;
+}
+
+.book-desc {
+  margin: 0;
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.book-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--page-border);
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+}
+
+.open-pill {
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 7px 14px;
+  border-radius: 999px;
+}
+
+.coming-soon {
+  border: 2px dashed var(--page-border);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 180px;
+  color: var(--muted);
+}
+
+.coming-soon strong {
+  font-family: 'Jua', sans-serif;
+  font-size: 19px;
+  color: var(--ink);
+}
+
+.coming-soon p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+/* Reader View */
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.back-btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 16px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2px solid var(--page-border);
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.dots {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--page-border);
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, width 0.2s ease;
+}
+
+.dot.active {
+  width: 24px;
+  background: var(--accent);
+}
+
+.page-num {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.book-shell {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+}
+
+.spread {
+  width: 100%;
+  background: var(--page);
+  border: 2px solid var(--page-border);
+  border-radius: 26px;
+  box-shadow: 0 14px 34px var(--shadow);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+.art-wrap {
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #F4EAD9;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.art-wrap.cover-art {
+  aspect-ratio: 4 / 4.2;
+  max-height: 50dvh;
+}
+
+.art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.story-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 6px 2px;
+}
+
+.chapter-tag {
+  font-family: 'Jua', sans-serif;
+  font-size: 15px;
+  color: var(--accent);
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: 'Jua', sans-serif;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+
+.cover-title {
+  font-size: clamp(25px, 6vw, 33px);
+  color: var(--ink);
+  text-align: center;
+}
+
+.cover-sub {
+  margin: 0;
+  font-size: clamp(18px, 4.4vw, 22px);
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.45;
+}
+
+.scene-title {
+  font-size: clamp(22px, 5vw, 28px);
+  color: var(--ink);
+}
+
+.scene-text {
+  margin: 0;
+  font-size: clamp(21px, 4.8vw, 25px);
+  line-height: 1.55;
+  color: var(--ink);
+  word-break: keep-all;
+}
+
+.scene-text .sound {
+  color: var(--accent);
+  font-family: 'Jua', sans-serif;
+}
+
+.stamp-box {
+  margin-top: 4px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  min-height: 54px;
+  border: 2px dashed var(--accent);
+  transition: transform 0.12s ease;
+}
+
+.stamp-box:active {
+  transform: scale(0.98);
+}
+
+.stamp-label {
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+
+.stamp-badge {
+  font-family: 'Jua', sans-serif;
+  font-size: 19px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--accent);
+  white-space: nowrap;
+  box-shadow: 0 2px 6px var(--shadow);
+}
+
+.stamp-badge.stamped {
+  background: var(--gold);
+  color: #3B2D23;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn {
+  font-family: 'Jua', sans-serif;
+  font-size: 18px;
+  min-height: 50px;
+  min-width: 44px;
+  padding: 10px 18px;
+  border-radius: 18px;
+  border: 2px solid var(--page-border);
+  background: var(--page);
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px var(--shadow);
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #FFFFFF;
+  border-color: var(--accent);
+  flex: 1;
+  max-width: 240px;
+}
+
+.btn.read-btn {
+  padding: 10px 14px;
+  font-size: 17px;
+  background: var(--accent-soft);
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  transform: none;
+}
+
+@media (min-width: 740px) {
+  .spread.has-split {
+    flex-direction: row;
+    align-items: center;
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .spread.has-split .art-wrap {
+    flex: 1.15;
+    aspect-ratio: 4 / 3;
+    max-height: 64dvh;
+  }
+
+  .spread.has-split .story-body {
+    flex: 1;
+    padding: 8px;
+  }
+
+  .spread.is-cover {
+    flex-direction: row;
+    align-items: center;
+    padding: 26px;
+    gap: 28px;
+  }
+
+  .spread.is-cover .art-wrap.cover-art {
+    flex: 1;
+    max-height: 64dvh;
+  }
+
+  .spread.is-cover .story-body {
+    flex: 1;
+    align-items: center;
+  }
+}
+</style>
+</head>
+<body>
+  <section class="view-shelf" id="shelfView">
+    <header class="shelf-header">
+      <div>
+        <h1 class="shelf-title">📖 나은이네 가족 그림책</h1>
+        <p class="shelf-sub">우리가 나눈 이야기가 한 권씩 쌓여요</p>
+      </div>
+      <div class="shelf-count" id="shelfCount">총 1권</div>
+    </header>
+
+    <div class="books-grid" id="booksGrid"></div>
+  </section>
+
+  <section class="view-reader" id="readerView" hidden>
+    <div class="topbar">
+      <button type="button" class="back-btn" id="backShelfBtn">📚 책장</button>
+      <div class="dots" id="dots" aria-label="페이지 선택"></div>
+      <div class="page-num" id="pageNum">표지</div>
+    </div>
+
+    <main class="book-shell" id="bookShell">
+      <article class="spread is-cover" id="spread"></article>
+    </main>
+
+    <nav class="controls" aria-label="책장 넘기기">
+      <button type="button" class="btn" id="prevBtn">◀ 이전</button>
+      <button type="button" class="btn read-btn" id="readBtn">🔊 읽어주기</button>
+      <button type="button" class="btn primary" id="nextBtn">이야기 시작 ▶</button>
+    </nav>
+  </section>
+
+<script>
+const SERIES = [
+  {
+    id: "ep1",
+    episode: "제1화",
+    date: "2026.12.19 (토)",
+    title: "힘센 아빠와 나은이의 맛있는 저녁 이야기",
+    summary: "상어를 물리친 아빠, 코끼리 보쌈과 딸기, 2분 20초 계란찜까지!",
+    cover: "cover.png",
+    stampKey: "naeun_storybook_dinner_stamp",
+    stampQuestion: "나은이 오늘 밥 씩씩하게 다 먹었나요?",
+    pages: [
+      {
+        type: "cover",
+        label: "표지",
+        image: "cover.png",
+        audio: "cover.mp3",
+        alt: "아빠, 엄마, 나은이, 도운이가 함께 동화책을 읽는 그림",
+        title: "힘센 아빠와 나은이의\n맛있는 저녁 이야기",
+        subtitle: "2026.12.19 · 제1화 · 우리 네 식구의 첫 번째 동화책 📖"
+      },
+      {
+        type: "scene",
+        label: "1장",
+        tag: "🦈 첫 번째 이야기",
+        image: "page1.png",
+        audio: "page1.mp3",
+        alt: "힘센 아빠가 상어를 물리치고 나은이가 박수 치는 그림",
+        title: "힘센 아빠, 상어를 물리치다!",
+        html: '옛날 옛날에 바다에서 상어가 <span class="sound">"어흥!"</span> 하고 나타났어요.<br>하지만 걱정 마세요! 우리 아빠는 힘이 아주 세거든요.<br>아빠가 <span class="sound">얍!</span> 하고 상어를 단번에 물리쳐서 나은이는 신나게 박수를 쳤답니다!'
+      },
+      {
+        type: "scene",
+        label: "2장",
+        tag: "🐘 두 번째 이야기",
+        image: "page2.png",
+        audio: "page2.mp3",
+        alt: "코끼리 보쌈과 딸기를 사들고 도어락을 열고 들어오는 아빠와 나은이, 창가에서 기다리던 엄마와 도운이",
+        title: "띠띠띠띠! 보쌈이랑 딸기 왔다!",
+        html: '아빠랑 나은이가 코끼리 보쌈에 고기를 사러 갔는데, 시간이 지나도 오지 않았어요.<br>엄마랑 아기 도운이가 창밖을 보며 기다릴 때,<br><span class="sound">띠띠띠띠!</span> 도어락이 열리고 고기와 빨간 딸기를 든 아빠와 나은이가 짜잔 나타났어요!'
+      },
+      {
+        type: "scene",
+        label: "3장",
+        tag: "🥚 세 번째 이야기",
+        image: "page3.png",
+        audio: "page3.mp3",
+        alt: "아빠가 전자레인지에 돌린 꿀맛 계란찜과 고기, 김치를 맛있게 먹는 나은이",
+        title: "2분 20초! 아빠의 꿀맛 계란찜",
+        html: '아빠가 계란에 쯔유랑 물을 넣고 <span class="sound">휘휘</span> 저어서 전자레인지에 <span class="sound">2분 20초</span>를 돌렸대요!<br>포슬포슬 계란찜이 너무 맛있어서 나은이는 고기랑 김치, 계란찜을 <span class="sound">냠냠쩝쩝</span> 두 그릇이나 뚝딱 먹었어요!'
+      },
+      {
+        type: "scene",
+        label: "4장",
+        tag: "🍓 마지막 이야기",
+        image: "page4.png",
+        audio: "page4.mp3",
+        alt: "딸기와 케이크, 사탕을 보며 활짝 웃는 나은이와 엄마 품의 도운이, 아빠",
+        title: "밥 잘 먹은 나은이의 디저트 파티!",
+        html: '밥을 잘 먹는 사람만 딸기를 먹을 수 있어요! (아기 도운이는 아직 못 먹어서 구경만 했대요 ㅎㅎ)<br>밥을 싹 비운 나은이는 <span class="sound">딸기도, 케이크도, 사탕도</span> 야무지게 먹었답니다. 끝!',
+        hasStamp: true
+      }
+    ]
+  }
+];
+
+let currentBookIndex = 0;
+let currentPageIndex = 0;
+
+const shelfView = document.getElementById("shelfView");
+const readerView = document.getElementById("readerView");
+const booksGrid = document.getElementById("booksGrid");
+const shelfCount = document.getElementById("shelfCount");
+const backShelfBtn = document.getElementById("backShelfBtn");
+const spreadEl = document.getElementById("spread");
+const dotsEl = document.getElementById("dots");
+const pageNumEl = document.getElementById("pageNum");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const readBtn = document.getElementById("readBtn");
+const bookShell = document.getElementById("bookShell");
+
+const player = new Audio();
+player.preload = "auto";
+let isPlaying = false;
+
+function updateReadButton() {
+  readBtn.textContent = isPlaying ? "⏸ 멈추기" : "🔊 읽어주기";
+}
+
+function stopSpeech() {
+  player.pause();
+  player.currentTime = 0;
+  isPlaying = false;
+  updateReadButton();
+}
+
+player.addEventListener("ended", () => {
+  isPlaying = false;
+  updateReadButton();
+});
+
+function toggleSpeech() {
+  if (isPlaying) {
+    stopSpeech();
+    return;
+  }
+  const book = SERIES[currentBookIndex];
+  const item = book.pages[currentPageIndex];
+  player.src = item.audio;
+  player.play().then(() => {
+    isPlaying = true;
+    updateReadButton();
+  }).catch(() => {
+    isPlaying = false;
+    updateReadButton();
+  });
+}
+
+function isStamped(key) {
+  try {
+    return localStorage.getItem(key) === "done";
+  } catch (_) {
+    return false;
+  }
+}
+
+function toggleStamp(key) {
+  try {
+    if (isStamped(key)) {
+      localStorage.removeItem(key);
+    } else {
+      localStorage.setItem(key, "done");
+    }
+  } catch (_) {}
+  renderReader();
+}
+
+function renderShelf() {
+  shelfCount.textContent = "총 " + SERIES.length + "권";
+  booksGrid.innerHTML = "";
+
+  SERIES.forEach((book, idx) => {
+    const stamped = isStamped(book.stampKey);
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = "book-card";
+    card.innerHTML = `
+      <div class="book-cover-wrap">
+        <img src="${book.cover}" alt="${book.title}">
+        <span class="ep-badge">${book.episode}</span>
+      </div>
+      <div class="book-meta">
+        <div class="book-date">${book.date}</div>
+        <h2 class="book-name">${book.title}</h2>
+        <p class="book-desc">${book.summary}</p>
+      </div>
+      <div class="book-footer">
+        <span>${stamped ? "⭐ 도장 완료" : "📖 4장 이야기"}</span>
+        <span class="open-pill">읽어보기 ▶</span>
+      </div>
+    `;
+    card.addEventListener("click", () => openBook(idx));
+    booksGrid.appendChild(card);
+  });
+
+  const soon = document.createElement("div");
+  soon.className = "coming-soon";
+  soon.innerHTML = `
+    <strong>✨ 다음 이야기 기다리는 중</strong>
+    <p>우리가 나눈 재미있는 이야기를 들려주시면<br>제${SERIES.length + 1}화로 여기에 바로 꽂아 드려요!</p>
+  `;
+  booksGrid.appendChild(soon);
+}
+
+function openBook(bookIdx) {
+  stopSpeech();
+  currentBookIndex = bookIdx;
+  currentPageIndex = 0;
+  shelfView.hidden = true;
+  readerView.hidden = false;
+  renderReader();
+}
+
+function backToShelf() {
+  stopSpeech();
+  readerView.hidden = true;
+  shelfView.hidden = false;
+  renderShelf();
+}
+
+function renderDots(book) {
+  dotsEl.innerHTML = "";
+  book.pages.forEach((p, idx) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "dot" + (idx === currentPageIndex ? " active" : "");
+    b.setAttribute("aria-label", p.label + "로 이동");
+    b.addEventListener("click", () => goToPage(idx));
+    dotsEl.appendChild(b);
+  });
+}
+
+function renderReader() {
+  const book = SERIES[currentBookIndex];
+  const item = book.pages[currentPageIndex];
+  pageNumEl.textContent = item.label + " (" + (currentPageIndex + 1) + "/" + book.pages.length + ")";
+
+  if (item.type === "cover") {
+    spreadEl.className = "spread is-cover";
+    spreadEl.innerHTML = `
+      <div class="art-wrap cover-art">
+        <img src="${item.image}" alt="${item.alt}">
+      </div>
+      <div class="story-body">
+        <h1 class="cover-title">${item.title.replace("\n", "<br>")}</h1>
+        <p class="cover-sub">${item.subtitle}</p>
+      </div>
+    `;
+  } else {
+    spreadEl.className = "spread has-split";
+    const stamped = isStamped(book.stampKey);
+    const stampHtml = item.hasStamp ? `
+      <button type="button" class="stamp-box" id="stampBtn">
+        <span class="stamp-label">${book.stampQuestion}</span>
+        <span class="stamp-badge ${stamped ? "stamped" : ""}">${stamped ? "⭐ 참 잘했어요!" : "도장 꾹!"}</span>
+      </button>
+    ` : "";
+
+    spreadEl.innerHTML = `
+      <div class="art-wrap">
+        <img src="${item.image}" alt="${item.alt}">
+      </div>
+      <div class="story-body">
+        <div class="chapter-tag">${item.tag}</div>
+        <h2 class="scene-title">${item.title}</h2>
+        <p class="scene-text">${item.html}</p>
+        ${stampHtml}
+      </div>
+    `;
+
+    if (item.hasStamp) {
+      const stampBtn = document.getElementById("stampBtn");
+      if (stampBtn) stampBtn.addEventListener("click", () => toggleStamp(book.stampKey));
+    }
+  }
+
+  prevBtn.disabled = currentPageIndex === 0;
+  if (currentPageIndex === 0) {
+    nextBtn.textContent = "이야기 시작 ▶";
+  } else if (currentPageIndex === book.pages.length - 1) {
+    nextBtn.textContent = "책장으로 📚";
+  } else {
+    nextBtn.textContent = "다음 장 ▶";
+  }
+
+  renderDots(book);
+}
+
+function goToPage(idx) {
+  const book = SERIES[currentBookIndex];
+  stopSpeech();
+  currentPageIndex = Math.max(0, Math.min(book.pages.length - 1, idx));
+  renderReader();
+}
+
+backShelfBtn.addEventListener("click", backToShelf);
+
+prevBtn.addEventListener("click", () => {
+  if (currentPageIndex > 0) goToPage(currentPageIndex - 1);
+});
+
+nextBtn.addEventListener("click", () => {
+  const book = SERIES[currentBookIndex];
+  if (currentPageIndex === book.pages.length - 1) {
+    backToShelf();
+  } else {
+    goToPage(currentPageIndex + 1);
+  }
+});
+
+readBtn.addEventListener("click", toggleSpeech);
+
+let touchStartX = 0;
+bookShell.addEventListener("touchstart", (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+bookShell.addEventListener("touchend", (e) => {
+  const book = SERIES[currentBookIndex];
+  const dx = e.changedTouches[0].screenX - touchStartX;
+  if (dx < -45 && currentPageIndex < book.pages.length - 1) {
+    goToPage(currentPageIndex + 1);
+  } else if (dx > 45 && currentPageIndex > 0) {
+    goToPage(currentPageIndex - 1);
+  }
+}, { passive: true });
+
+renderShelf();
+</script>
+</body>
+</html>
